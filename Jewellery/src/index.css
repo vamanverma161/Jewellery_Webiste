@@ -1,0 +1,127 @@
+/* stylelint-disable */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here.
+All colors MUST be HSL.
+Jewellery Shop Theme: Gold, Ivory, Black
+*/
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+    
+    /* Jewellery Shop Color Palette */
+    --background: 42 100% 98%;
+    --foreground: 0 0% 4%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 4%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 4%;
+    
+    /* Primary: Gold */
+    --primary: 43 74% 52%;
+    --primary-foreground: 0 0% 4%;
+    --primary-glow: 43 90% 65%;
+    
+    /* Secondary: Ivory */
+    --secondary: 42 44% 96%;
+    --secondary-foreground: 0 0% 4%;
+    
+    /* Muted: Light Gray */
+    --muted: 40 20% 92%;
+    --muted-foreground: 0 0% 40%;
+    
+    /* Accent: Dark Gold */
+    --accent: 43 60% 45%;
+    --accent-foreground: 42 100% 98%;
+    
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 43 30% 88%;
+    --input: 43 30% 88%;
+    --ring: 43 74% 52%;
+    
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(43, 74%, 52%), hsl(43, 90%, 65%));
+    --gradient-overlay: linear-gradient(135deg, rgba(212, 175, 55, 0.9), rgba(10, 10, 10, 0.7));
+    
+    /* Shadows */
+    --shadow-gold: 0 10px 30px -10px hsl(43 74% 52% / 0.3);
+    --shadow-elegant: 0 4px 20px hsl(0 0% 0% / 0.1);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 0 0% 8%;
+    --foreground: 42 100% 98%;
+    --card: 0 0% 12%;
+    --card-foreground: 42 100% 98%;
+    --popover: 0 0% 12%;
+    --popover-foreground: 42 100% 98%;
+    --primary: 43 74% 52%;
+    --primary-foreground: 0 0% 4%;
+    --primary-glow: 43 90% 65%;
+    --secondary: 0 0% 16%;
+    --secondary-foreground: 42 100% 98%;
+    --muted: 0 0% 16%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 43 60% 45%;
+    --accent-foreground: 42 100% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 43 74% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    overflow-x: hidden;
+    width: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    width: 100%;
+    position: relative;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  
+  .smooth-scroll {
+    scroll-behavior: smooth;
+  }
+  
+  .shadow-gold {
+    box-shadow: var(--shadow-gold);
+  }
+  
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+}
